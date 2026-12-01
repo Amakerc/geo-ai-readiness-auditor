@@ -8,11 +8,30 @@
     "templateId": "python-start"
   },
   "input": "./input_schema.json",
+  "output": "./output_schema.json",
   "dockerfile": "./Dockerfile",
   "storages": {
     "dataset": {
       "actorSpecification": 1,
       "title": "GEO & AI Search Readiness Audit Results",
+      "fields": {
+        "schemaVersion": 1,
+        "type": "object",
+        "properties": {
+          "domain": { "type": "string", "title": "Domain" },
+          "url": { "type": "string", "title": "Audited URL" },
+          "overallScore": { "type": "integer", "title": "GEO Score (0-100)" },
+          "grade": { "type": "string", "title": "Grade (A-F)" },
+          "httpStatus": { "type": "integer", "title": "HTTP Status" },
+          "ttfbMs": { "type": "integer", "title": "TTFB (ms)" },
+          "subScores": { "type": "object", "title": "6-Dimension Sub-Scores" },
+          "aiCrawlers": { "type": "object", "title": "12 AI Crawlers Matrix" },
+          "llmsTxt": { "type": "object", "title": "llms.txt Audit & Draft" },
+          "structuredData": { "type": "object", "title": "JSON-LD & OG Audit" },
+          "citability": { "type": "object", "title": "AI Citability & SPA Risk" },
+          "recommendations": { "type": "array", "title": "Prioritized Recommendations" }
+        }
+      },
       "views": {
         "overview": {
           "title": "GEO Readiness Overview",

@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "type": "object",
+  "properties": {
+    "auditResults": {
+      "type": "string",
+      "title": "GEO & AI Search Readiness Audit Dataset",
+      "description": "Structured JSON results containing 0-100 GEO scores, 12 AI crawler matrices, llms.txt checks, JSON-LD findings, SPA risks, recommendations, and clean RAG Markdown.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "generatedLlmsFiles": {
+      "type": "string",
+      "title": "Generated llms.txt Drafts (Key-Value Store)",
+      "description": "Ready-to-deploy llmstxt.org compliant llms.txt drafts generated for audited domains.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/keys"
+    }
+  }
+}
