@@ -1,0 +1,79 @@
+{
+  "title": "GEO & AI Search Readiness Auditor Input",
+  "description": "Audit websites for ChatGPT, Claude, Perplexity & Google AI Overviews visibility (GEO/AEO/SEO), inspect 12 AI crawlers in robots.txt, check llms.txt & JSON-LD Schema.org, and generate ready-to-deploy llms.txt drafts and clean RAG Markdown.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "urls": {
+      "title": "Target Website URLs",
+      "type": "array",
+      "description": "List of root domains or page URLs to audit (e.g., https://example.com). Supports up to 500 URLs per run.",
+      "editor": "stringList",
+      "prefill": [
+        "https://apify.com",
+        "https://polar.sh"
+      ],
+      "default": [
+        "https://apify.com",
+        "https://polar.sh"
+      ],
+      "maxItems": 500
+    },
+    "startUrls": {
+      "title": "Start URLs (Apify Request List Format, Optional)",
+      "type": "array",
+      "description": "Optional Apify standard startUrls format ([{\"url\": \"https://example.com\"}]). Merged with Target Website URLs if provided.",
+      "editor": "requestListSources",
+      "default": []
+    },
+    "maxPagesPerSite": {
+      "title": "Max Pages to Audit per Site",
+      "type": "integer",
+      "description": "1 = homepage & root files (robots.txt, llms.txt, sitemap.xml) only ($0.04/site). Set >1 to audit additional internal pages ($0.01/extra page).",
+      "default": 1,
+      "minimum": 1,
+      "maximum": 50
+    },
+    "generateLlmsTxt": {
+      "title": "Auto-Generate llms.txt & JSON-LD Patch",
+      "type": "boolean",
+      "description": "Automatically generate a ready-to-deploy llms.txt draft (following llmstxt.org spec) saved to Key-Value Store plus a recommended Schema.org JSON-LD patch (+$0.03/site).",
+      "default": true
+    },
+    "extractMarkdown": {
+      "title": "Extract Clean RAG-Ready Markdown",
+      "type": "boolean",
+      "description": "Strip navigation, scripts, and styles to export clean GitHub-Flavored Markdown with estimated LLM token counts for each audited page.",
+      "default": false
+    },
+    "checkAiCrawlers": {
+      "title": "Check 12 AI Crawlers in robots.txt",
+      "type": "boolean",
+      "description": "Inspect robots.txt, X-Robots-Tag, and meta robots directives for GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-Web, PerplexityBot, Google-Extended, Applebot-Extended, CCBot, Bytespider, Meta-ExternalAgent, and Amazonbot.",
+      "default": true
+    },
+    "timeoutSecs": {
+      "title": "HTTP Request Timeout (Seconds)",
+      "type": "integer",
+      "description": "Per-request HTTP timeout in seconds.",
+      "default": 15,
+      "minimum": 5,
+      "maximum": 45
+    },
+    "maxConcurrency": {
+      "title": "Max Concurrent Site Audits",
+      "type": "integer",
+      "description": "Maximum number of target sites audited concurrently.",
+      "default": 5,
+      "minimum": 1,
+      "maximum": 20
+    },
+    "customUserAgent": {
+      "title": "Custom User-Agent (Optional)",
+      "type": "string",
+      "description": "Override the default polite crawler User-Agent header.",
+      "editor": "textfield",
+      "default": "SelfLoop-GEO-Auditor/1.0 (+https://apify.com)"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "pricingModel": "PAY_PER_EVENT",
+  "currency": "USD",
+  "events": {
+    "apify-actor-start": {
+      "eventTitle": "Actor start",
+      "eventDescription": "Charged once per Actor run startup.",
+      "eventPriceUsd": 0.0001
+    },
+    "site-geo-audit": {
+      "eventTitle": "Site GEO & AI Readiness Audit",
+      "eventDescription": "Charged per successfully audited website (6-dimension 0-100 GEO/AEO/SEO score, 12 AI crawlers matrix, JSON-LD & SPA audit). Failed/unreachable domains are never charged.",
+      "eventPriceUsd": 0.04
+    },
+    "llms-txt-generated": {
+      "eventTitle": "Auto-generated llms.txt & JSON-LD patch",
+      "eventDescription": "Charged per site when generateLlmsTxt is enabled to generate a deployable llmstxt.org draft (saved to Key-Value Store) and JSON-LD patch.",
+      "eventPriceUsd": 0.03
+    },
+    "page-deep-audit": {
+      "eventTitle": "Additional internal page audit",
+      "eventDescription": "Charged per additional internal page audited when maxPagesPerSite > 1.",
+      "eventPriceUsd": 0.01
+    }
+  }
+}

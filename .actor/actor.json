@@ -1,0 +1,49 @@
+{
+  "actorSpecification": 1,
+  "name": "geo-ai-readiness-auditor",
+  "title": "GEO & AI Search Readiness Auditor — SEO, llms.txt & Crawler Check",
+  "description": "Audit any website for ChatGPT, Claude & Perplexity AI search visibility (0-100 GEO/AEO/SEO score), check 12 AI crawlers in robots.txt, detect SPA rendering traps, auto-generate ready-to-deploy llms.txt & JSON-LD fixes, and export clean RAG Markdown — zero browser overhead, MCP-ready.",
+  "version": "1.0",
+  "meta": {
+    "templateId": "python-start"
+  },
+  "input": "./input_schema.json",
+  "dockerfile": "./Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "GEO & AI Search Readiness Audit Results",
+      "views": {
+        "overview": {
+          "title": "GEO Readiness Overview",
+          "transformation": {
+            "fields": [
+              "domain",
+              "url",
+              "overallScore",
+              "grade",
+              "httpStatus",
+              "ttfbMs",
+              "subScores",
+              "llmsTxt",
+              "structuredData",
+              "citability",
+              "recommendations"
+            ]
+          },
+          "display": {
+            "component": "table",
+            "properties": {
+              "domain": { "label": "Domain", "format": "text" },
+              "overallScore": { "label": "GEO Score (0-100)", "format": "number" },
+              "grade": { "label": "Grade", "format": "text" },
+              "httpStatus": { "label": "HTTP", "format": "number" },
+              "ttfbMs": { "label": "TTFB (ms)", "format": "number" },
+              "url": { "label": "Audited URL", "format": "link" }
+            }
+          }
+        }
+      }
+    }
+  }
+}
