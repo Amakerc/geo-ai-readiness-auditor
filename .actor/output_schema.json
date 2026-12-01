@@ -1,11 +1,13 @@
 {
-  "actorSpecification": 1,
+  "actorOutputSchemaVersion": 1,
+  "title": "GEO & AI Search Readiness Auditor Output",
+  "description": "Structured 0-100 GEO/AEO/SEO audit dataset and generated llms.txt drafts in Key-Value Store.",
   "type": "object",
   "properties": {
     "auditResults": {
       "type": "string",
-      "title": "GEO & AI Search Readiness Audit Dataset",
-      "description": "Structured JSON results containing 0-100 GEO scores, 12 AI crawler matrices, llms.txt checks, JSON-LD findings, SPA risks, recommendations, and clean RAG Markdown.",
+      "title": "GEO Audit Results (Dataset JSON)",
+      "description": "Structured JSON items containing 0-100 GEO scores, 12 AI crawler matrices, llms.txt checks, JSON-LD findings, SPA risks, recommendations, and clean RAG Markdown.",
       "template": "{{links.apiDefaultDatasetUrl}}/items"
     },
     "generatedLlmsFiles": {
